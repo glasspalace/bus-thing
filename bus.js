@@ -1,7 +1,7 @@
 const requestOptions = {
   method: "GET",
   headers: {
-    AccountKey: "Xte8UbQqRNGjJr4ey6nxCQ=="
+    AccountKey: ""
   },
 };
 
@@ -35,9 +35,9 @@ async function getInfo() {
   const info = await fetch(endpoint, requestOptions)
   const jsonInfo = await info.json()
 
-  const libStr = (urlParams.BusStopCode == "01112") ? "At Bugis:" : "At Tampines:"
+  const libStr = (urlParams.BusStopCode == "01112") ? "At Bugis: " : "At Tampines: "
 
-  console.log(libStr)
+  console.log(libStr + "(" + urlParams.BusStopCode + ")")
 
   console.log(outputInfo(jsonInfo.Services[0].NextBus))
   console.log(outputInfo(jsonInfo.Services[0].NextBus2))
